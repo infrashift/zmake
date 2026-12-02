@@ -36,6 +36,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+          # `make leaks` scans each commit of the history (ADR-0032).
+          fetch-depth: 0
 
       - name: Install Zig
         env:
@@ -60,11 +62,25 @@ jobs:
           rm okfw.tar.gz
           echo "$RUNNER_TEMP/${name}/bin" >> "$GITHUB_PATH"
 
+      # whac scans the work tree and the git history for secrets (`make leaks`, ADR-0032).
+      - name: Install whac
+        env:
+          WHAC_VERSION: 0.2.0
+          WHAC_SHA256: f4353dcd97b097038c92adb29557dd006e7f424a3413ebfca1f3a87f86f91ad1
+        run: |
+          name="whac_${WHAC_VERSION}_linux_amd64"
+          curl -fsSL -o whac.tar.gz "https://github.com/infrashift/whac-a-leak/releases/download/v${WHAC_VERSION}/${name}.tar.gz"
+          echo "${WHAC_SHA256}  whac.tar.gz" | sha256sum -c -
+          tar -xzf whac.tar.gz -C "$RUNNER_TEMP"
+          rm whac.tar.gz
+          echo "$RUNNER_TEMP/${name}" >> "$GITHUB_PATH"
+
       - name: Tool versions
         run: |
           zig version
           make --version | head -1
           okfw --version
+          whac version
           python3 --version
 
       - name: make check

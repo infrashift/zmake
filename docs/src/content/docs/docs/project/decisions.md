@@ -252,3 +252,19 @@ mirrors. `scripts/fetch.sh` tries each source and checks the pinned SHA-256,
 as for Zig. The first pass drops a source that sends less than 1 MB/s
 for 20 s. A second, slower pass runs only if no source is that fast. An
 outage of ftp.gnu.org does not stop CI.
+
+### ADR-0032: whac scans the work tree and the git history for secret leaks
+
+`make leaks` runs `whac scan .` and `whac scan --git .`. The second command
+reads each commit of the history. `make check` runs the gate, and CI installs
+a pinned `whac` release for it. A false positive goes into
+`.whac/allowlist.cue` with its fingerprint and a reason. Rotate a real secret
+and remove it from the history. Do not allowlist it.
+
+### ADR-0033: $(sort) and $(wildcard) sort by byte value, not by locale
+
+`$(sort)` and `$(wildcard)` compare words as unsigned bytes. The order is the
+same on each host and with each locale. GNU Make sorts the matches of
+`$(wildcard)` by the locale, and it compares the first byte of a word in
+`$(sort)` as a C `char`. zmake does not copy these two behaviors. For ASCII
+words in the `C` locale, the two tools give the same order.

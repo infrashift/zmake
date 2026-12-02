@@ -255,6 +255,14 @@ test "sort, strip, words, wordlist, firstword, lastword" {
     try testing.expectEqualStrings("b", edgeWord("a b", true));
 }
 
+test "sort compares unsigned bytes, not the locale (ADR-0033)" {
+    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+    try testing.expectEqualStrings("A B Z _x a b z é", try sort(a, "b B a A _x é z Z"));
+    try testing.expectEqualStrings("ab abc é éa", try sort(a, "éa abc é ab"));
+}
+
 test "file name parts" {
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();

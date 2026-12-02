@@ -4,10 +4,11 @@ ZIG ?= zig
 PYTHON ?= python3
 SEMSCOPE ?= semscope
 VERSION ?=
+WHAC ?= whac
 ZIG_SOURCES := build.zig src tests
 MAN_PAGES := man/zmake.1 man/zmakefile.5
 
-.PHONY: all build test lint fmt acceptance cross wiki docs-style docs-demo docs-dev docs-build check dist
+.PHONY: all build test lint fmt acceptance cross wiki docs-style docs-demo docs-dev docs-build check dist leaks
 
 all: check
 
@@ -66,7 +67,12 @@ docs-build:
 	cd docs && bun install --frozen-lockfile && bun --bun run build
 
 ## check: run every gate
-check: lint test acceptance cross wiki docs-style
+check: lint test acceptance cross wiki docs-style leaks
+
+## leaks: scan the work tree and the whole git history for secret leaks with whac
+leaks:
+	$(WHAC) scan .
+	$(WHAC) scan --git .
 
 ## dist: build the release archives and SHA256SUMS in zig-out/dist (ADR-0028)
 dist:

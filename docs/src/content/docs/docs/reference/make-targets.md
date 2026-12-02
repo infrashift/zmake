@@ -34,6 +34,7 @@ target that is missing from one file fails `make acceptance`.
 | `make cross` | Builds for macOS and FreeBSD on arm64 and x86_64 |
 | `make wiki` | `okfw validate --all && okfw validate --okf` on the project wiki |
 | `make docs-style` | `scripts/ste-check.py`: checks the documentation against ASD-STE100 rules |
+| `make leaks` | `whac scan .` and `whac scan --git .`: looks for secrets in the work tree and in each commit of the history |
 | `make check` | All of the gates above |
 | `make docs-demo` | Run zmake on `docs/src/demo/ZMakefile` and write the landing-page output |
 | `make docs-dev` | Serve this site with live reload (bun) |
