@@ -17,11 +17,13 @@ not a function call.
 | `$(findstring find,in)` | `find` when `in` contains it, else empty |
 | `$(filter patterns,text)` | The words that match one of the patterns |
 | `$(filter-out patterns,text)` | The words that match none of the patterns |
-| `$(sort list)` | The words in lexical order, without duplicates |
+| `$(sort list)` | The words in byte order, without duplicates |
 | `$(word n,text)` | Word `n`, counted from 1 |
 | `$(wordlist s,e,text)` | Words `s` to `e` |
 | `$(words text)` | The number of words |
 | `$(firstword text)`, `$(lastword text)` | The first or the last word |
+
+The locale does not change the order of `$(sort)` and `$(wildcard)` ([Compatibility](../compatibility/#known-differences)).
 
 ## File name functions
 
@@ -33,7 +35,7 @@ not a function call.
 | `$(basename names)` | Each name without its suffix |
 | `$(addsuffix s,names)`, `$(addprefix p,names)` | Each name with the suffix or the prefix |
 | `$(join a,b)` | The words of `a` and `b`, joined pair by pair |
-| `$(wildcard patterns)` | The existing paths that match, sorted for each pattern |
+| `$(wildcard patterns)` | The existing paths that match, in byte order for each pattern |
 | `$(abspath names)` | Absolute paths without `.` and `..`; symbolic links stay |
 | `$(realpath names)` | Canonical paths of the names that exist |
 
