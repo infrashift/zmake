@@ -10,6 +10,7 @@ description: The zmake development loop, the Power of 10 rules, the writing styl
 - Python 3, for the lint scripts
 - mandoc or groff, for the man page lint
 - `okfw`, for the project wiki
+- `whac` 0.2.0, for the secret scan (`make leaks`)
 - bun 1.3.9, for this site only
 
 ## The development loop

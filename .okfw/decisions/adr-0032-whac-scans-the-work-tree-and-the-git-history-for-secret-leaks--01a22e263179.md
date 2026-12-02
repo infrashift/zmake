@@ -31,6 +31,7 @@ On 2026-11-30 the first scan of the work tree and of each commit found no findin
 ## Consequences
 - A secret in a file that git tracks or does not ignore fails the gate.
 - `whac` must be on `PATH`.
+- The Linux job of CI downloads `whac` 0.2.0 from the release of whac-a-leak and checks its pinned SHA-256. The job fetches the whole git history, so `whac scan --git .` reads each commit.
 
 ## Alternatives considered
 - **An allowlist by path.** Rejected: it hides each future secret in that file too.

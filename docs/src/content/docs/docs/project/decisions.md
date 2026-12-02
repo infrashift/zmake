@@ -252,3 +252,11 @@ mirrors. `scripts/fetch.sh` tries each source and checks the pinned SHA-256,
 as for Zig. The first pass drops a source that sends less than 1 MB/s
 for 20 s. A second, slower pass runs only if no source is that fast. An
 outage of ftp.gnu.org does not stop CI.
+
+### ADR-0032: whac scans the work tree and the git history for secret leaks
+
+`make leaks` runs `whac scan .` and `whac scan --git .`. The second command
+reads each commit of the history. `make check` runs the gate, and CI installs
+a pinned `whac` release for it. A false positive goes into
+`.whac/allowlist.cue` with its fingerprint and a reason. Rotate a real secret
+and remove it from the history. Do not allowlist it.
